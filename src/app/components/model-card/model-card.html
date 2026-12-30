@@ -27,17 +27,23 @@
   </span>
 
   <div class="metrics">
+
     <div class="metric">
       <span>Fenêtre de contexte</span>
-      <strong>{{ model().contextWindow }} tokens</strong>
+      <strong>
+        {{ model().contextWindow | number }} tokens
+      </strong>
     </div>
 
     <div class="metric">
       <span>Prix entrée / sortie</span>
       <strong>
-        {{ model().inputPrice }} / {{ model().outputPrice }} $
+        {{ model().inputPrice | currency:'USD' }}
+        /
+        {{ model().outputPrice | currency:'USD' }}
       </strong>
     </div>
+
   </div>
 
   <div class="actions">
@@ -46,7 +52,8 @@
     </a>
 
     <label class="check">
-      <input type="checkbox"> Comparer
+      <input type="checkbox">
+      Comparer
     </label>
   </div>
 
