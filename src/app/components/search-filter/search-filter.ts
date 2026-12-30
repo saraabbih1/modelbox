@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Provider } from '../../models/provider';
 
 @Component({
   selector: 'app-search-filter',
@@ -6,4 +7,18 @@ import { Component } from '@angular/core';
   templateUrl: './search-filter.html',
   styleUrl: './search-filter.css',
 })
-export class SearchFilter {}
+export class SearchFilter {
+  providers = input<Provider[]>([]);
+
+  searchChange = output<string>();
+
+  providerChange = output<string>();
+
+  onSearch(value: string): void {
+    this.searchChange.emit(value);
+  }
+
+  onProviderChange(value: string): void {
+    this.providerChange.emit(value);
+  }
+}
