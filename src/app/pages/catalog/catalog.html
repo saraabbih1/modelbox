@@ -1,1 +1,13 @@
-<p>catalog works!</p>
+<h1>Catalogue des modèles IA</h1>
+
+<p class="muted">
+  Explorez les modèles et comparez leurs caractéristiques.
+</p>
+
+<app-search-filter></app-search-filter>
+
+<p class="muted">
+  {{ models().length }} modèles · Tarifs par million de tokens
+</p>
+
+<app-model-list [models]="models()"></app-model-list>

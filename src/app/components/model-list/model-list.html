@@ -1,0 +1,9 @@
+<section class="grid" aria-label="Modèles">
+
+  @for (model of models(); track model.id) {
+
+  <app-model-card [model]="model"></app-model-card>
+
+  }
+
+</section>
