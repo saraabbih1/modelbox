@@ -1,0 +1,53 @@
+<article class="card">
+
+  <div class="cardhead">
+    <span class="avatar">
+      {{ model().provider.charAt(0) }}
+    </span>
+
+    <div>
+      <h3>{{ model().name }}</h3>
+
+      <span class="muted">
+        {{ model().provider }} · {{ model().type }}
+      </span>
+    </div>
+  </div>
+
+  <span
+    class="badge"
+    [class.deprecated]="model().status === 'deprecated'"
+    [class.preview]="model().status === 'preview'"
+  >
+    @switch (model().status) {
+      @case ('available') { Disponible }
+      @case ('deprecated') { Obsolète }
+      @case ('preview') { Preview }
+    }
+  </span>
+
+  <div class="metrics">
+    <div class="metric">
+      <span>Fenêtre de contexte</span>
+      <strong>{{ model().contextWindow }} tokens</strong>
+    </div>
+
+    <div class="metric">
+      <span>Prix entrée / sortie</span>
+      <strong>
+        {{ model().inputPrice }} / {{ model().outputPrice }} $
+      </strong>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="button primary" [href]="'/models/' + model().id">
+      Voir détails
+    </a>
+
+    <label class="check">
+      <input type="checkbox"> Comparer
+    </label>
+  </div>
+
+</article>

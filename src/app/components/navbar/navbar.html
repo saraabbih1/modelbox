@@ -1,11 +1,23 @@
-<nav>
-  <h1>ModelBox</h1>
+<header>
+  <nav aria-label="Navigation principale">
 
-  <a routerLink="/models" routerLinkActive="active">
-    Catalogue
-  </a>
+    <a class="brand" routerLink="/models">
+      <span class="mark">M</span>
+      ModelBox
+    </a>
 
-  <a routerLink="/compare" routerLinkActive="active">
-    Comparateur
-  </a>
-</nav>
+    <div class="navlinks">
+
+      <a routerLink="/models" routerLinkActive="active">
+        Catalogue
+      </a>
+
+      <a routerLink="/compare" routerLinkActive="active">
+        Comparateur
+        <span class="count">0</span>
+      </a>
+
+    </div>
+
+  </nav>
+</header>
