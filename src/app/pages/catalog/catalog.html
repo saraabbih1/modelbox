@@ -4,10 +4,18 @@
   Explorez les modèles et comparez leurs caractéristiques.
 </p>
 
-<app-search-filter></app-search-filter>
+<app-search-filter
+  [providers]="providers()"
+  (searchChange)="searchTerm.set($event)"
+  (providerChange)="selectedProvider.set($event)"
+></app-search-filter>
 
 <p class="muted">
-  {{ models().length }} modèles · Tarifs par million de tokens
+  {{ filteredModels().length }} modèles · Tarifs par million de tokens
 </p>
 
-<app-model-list [models]="models()"></app-model-list>
+@if (filteredModels().length === 0) {
+<p class="muted">Aucun modèle trouvé.</p>
+} @else {
+<app-model-list [models]="filteredModels()"></app-model-list>
+}
